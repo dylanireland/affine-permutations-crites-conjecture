@@ -1,0 +1,1041 @@
+% Affine permutations avoiding 3412 or 4123: proof of conjectures of Crites, Woodhouse and Zizyte. Dylan Ireland, December 2026.
+% One file: the figures are TikZ and the references are at the end. Compile with pdflatex, two runs.
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Affine permutations avoiding 3412 or 4123: proof of conjectures of Crites, Woodhouse and Zizyte},
+  pdfauthor={Dylan Ireland}}
+
+\setlength{\textwidth}{6.5in}
+\setlength{\textheight}{9.3in}
+\calclayout
+\raggedbottom
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\numberwithin{equation}{section}
+
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\aff}{\widetilde S_n}
+\newcommand{\eaff}{\widehat S_n}
+\newcommand{\WW}{\mathcal W_n}
+\newcommand{\XX}{\mathcal X_n}
+\newcommand{\inc}{\operatorname{inc}}
+\newcommand{\NW}{\mathrm{NW}}
+\newcommand{\SE}{\mathrm{SE}}
+\newcommand{\Fout}{F_{\mathrm{out}}}
+\newcommand{\Fin}{F_{\mathrm{in}}}
+\newcommand{\Wout}{W_{\mathrm{out}}}
+\newcommand{\Win}{W_{\mathrm{in}}}
+\newcommand{\file}[1]{\texttt{#1}}
+
+\tikzset{
+  affpath/.style={line width=1.5pt},
+  affone/.style={line width=0.5pt},
+  afftwo/.style={line width=0.5pt,double,double distance=1.2pt},
+  affdot/.style={circle,draw=black,fill=black,inner sep=0pt,minimum size=4.2pt},
+  affopen/.style={circle,draw=black,fill=white,inner sep=0pt,minimum size=4.2pt},
+  affcorner/.style={rectangle,draw=black,fill=black,inner sep=0pt,minimum size=4.4pt}
+}
+
+\title[Affine permutations avoiding 3412 or 4123]{Affine permutations avoiding 3412 or 4123:\\ proof of conjectures of Crites,
+Woodhouse and Zizyte}
+\author{Dylan Ireland}
+\date{December 2026}
+\subjclass[2020]{05A05, 05A15, 05A19, 20F55}
+\keywords{affine permutation, pattern avoidance, affine symmetric group, periodic matching, crossing, growth diagram}
+
+\begin{document}
+
+\begin{abstract}
+An affine permutation of period $n$ is a bijection $w$ of the integers with $w(q+n)=w(q)+n$ for all $q$ and
+$w(1)+\dots+w(n)=n(n+1)/2$. We prove two conjectures of 2010. Crites conjectured that
+$\frac13\sum_l\binom nl^2\binom{2l}l$ of them avoid the pattern $3412$, and that equally many avoid $4123$. Woodhouse
+and Zizyte conjectured more generally that each pattern $(j+1)\cdots(j+i)\,1\cdots j$ with $i+j=k+1$ is avoided by
+$\frac1k\sum\bigl(n!/(a_1!\cdots a_k!)\bigr)^2$ affine permutations of period $n$, where the sum is over
+$a_1+\dots+a_k=n$. The proof is a bijection to the pairs of words of length $n$ over $k$ letters that are
+rearrangements of each other and in which the last letter of the second word is prescribed. It cuts the diagram of $w$
+along a periodic lattice path and labels the steps of the path by Fomin's local rules for the Robinson-Schensted
+correspondence. Since Madras and Troyka settled the pattern $3142$, all patterns of length $4$ are now counted. Their
+conjecture on the growth rate of bounded affine permutations follows for the patterns above. For ordinary permutations
+the corresponding numbers are given by Gessel's determinant of Bessel functions; here the product of its diagonal
+entries takes its place.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{Affine permutations and patterns}
+
+Let $n\ge1$. An \emph{affine permutation} of period $n$ is a bijection $w:\ZZ\to\ZZ$ with
+\begin{equation}\label{eq:affine}
+  w(q+n)=w(q)+n\quad\text{for all }q\in\ZZ,\qquad w(1)+w(2)+\dots+w(n)=\frac{n(n+1)}2 .
+\end{equation}
+It is determined by its \emph{window} $[w(1),w(2),\dots,w(n)]$. The affine permutations of period $n$ form a group $\aff$
+under composition, the affine symmetric group, which is the affine Weyl group of type $A_{n-1}$ \cite{BB}.
+
+Let $p=p_1p_2\cdots p_m$ be a permutation of $1,2,\dots,m$, written as a word. An affine permutation $w$ \emph{contains}
+the pattern $p$ if there are integers $q_1<q_2<\dots<q_m$ such that the numbers $w(q_1),w(q_2),\dots,w(q_m)$ are in the
+same relative order as $p_1,p_2,\dots,p_m$. Otherwise $w$ \emph{avoids} $p$. The integers $q_1,\dots,q_m$ need not lie
+between $1$ and $n$. Let $f_n^p$ be the number of affine permutations of period $n$ that avoid $p$. For example, the affine
+permutation $[0,6,1,3]$ of period $4$ has the values
+$\dots,-4,2,-3,-1,\ 0,6,1,3,\ 4,10,5,7,\dots$. It contains the pattern $312$, for instance in the entries $6,1,3$, and we shall
+see in Section~\ref{sec:path} that it avoids $3412$.
+
+\subsection{The conjectures}
+
+Crites \cite{Crites} introduced the numbers $f_n^p$ in 2010 and proved for $n\ge2$ that $f_n^p$ is finite if and only if
+$p$ avoids $321$ \cite[Theorem 1]{Crites}. For the patterns of length $3$ the result is
+$f_n^{231}=f_n^{312}=\binom{2n-1}n$, $f_n^{132}=f_n^{213}=1$ and $f_n^{123}=0$ \cite[Theorem 7]{Crites}. Of the $24$ patterns
+of length $4$, ten contain $321$, and nine others can be reduced to shorter patterns \cite[Theorem 10]{Crites}. Since $w$
+avoids $p$ if and only if the inverse $w^{-1}$ avoids $p^{-1}$, three cases are left: $3142$ (with the inverse $2413$), $4123$
+(with the inverse $2341$) and $3412$.
+
+\begin{conjecture}[Crites {\cite[Conjecture 1]{Crites}}]\label{conj:Crites}
+We have
+\begin{align}
+  f_n^{3142}&=\sum_{l=0}^{n-1}\frac{n-l}n\binom{n-1+l}l2^l,\label{eq:conj1}\\
+  f_n^{3412}=f_n^{4123}&=\frac13\sum_{l=0}^n\binom nl^2\binom{2l}l.\label{eq:conj2}
+\end{align}
+\end{conjecture}
+
+For $k\ge1$ and $n\ge0$ let
+\begin{equation}\label{eq:M}
+  M_k(n)=\sum_{a_1+a_2+\dots+a_k=n}\Bigl(\frac{n!}{a_1!\,a_2!\cdots a_k!}\Bigr)^2,
+\end{equation}
+where $a_1,\dots,a_k$ run through the nonnegative integers with sum $n$. The \emph{content} of a word says how often each
+letter occurs in it. So two words have the same content if and only if they are rearrangements of each other, and $M_k(n)$
+is the number of pairs of words of length $n$ over an alphabet of $k$ letters that have the same content. We have
+$M_2(n)=\sum_a\binom na^2=\binom{2n}n$. For $k=3$ let $l$ be the number of letters different from the third one. Their places
+can be chosen in $\binom nl$ ways in each of the two words, so $M_3(n)=\sum_l\binom nl^2M_2(l)$, and the right side of
+\eqref{eq:conj2} is $M_3(n)/3$. This was noted by Woodhouse and Zizyte \cite[Proposition 5.3]{WZ} in the report on their
+summer project of 2010 at the University of Washington. Near its end the report states the following conjecture, which contains
+\eqref{eq:conj2}, and calls a general combinatorial proof highly desirable.
+
+\begin{conjecture}[Woodhouse and Zizyte {\cite[Conjecture 5.6]{WZ}}]\label{conj:WZ}
+Let $i,j\ge1$ and $k=i+j-1$. The number of affine permutations of period $n$ that avoid the pattern
+\[
+  \pi(i,j)=(j+1)(j+2)\cdots(j+i)\,1\,2\cdots j
+\]
+is $M_k(n)/k$.
+\end{conjecture}
+
+The patterns $\pi(i,j)$ with $i+j=k+1$ are the $k$ rotations of the word $12\cdots(k+1)$ that are different from this word
+itself. For $k=2$ they are $312$ and $231$, and Conjecture~\ref{conj:WZ} is the result of Crites, because
+$M_2(n)/2=\binom{2n-1}n$. For $k=3$ they are $4123$, $3412$ and $2341$. Woodhouse and Zizyte checked the conjecture for
+$k=3$ and $k=4$ and small $n$. In this paper we prove it for all $k$ and $n$.
+
+\subsection{Related work}
+
+The formula \eqref{eq:conj1} was proved by Madras and Troyka \cite[Corollary 34]{MT1} in 2020. All affine permutations that avoid
+$3142$ are decomposable, that is, up to a shift they are direct sums of infinitely many copies of one finite permutation, and
+these can be counted if one knows how many ordinary permutations of every length avoid the pattern
+\cite[Theorems 12 and 29]{MT1}. This way is closed for $3412$, as they point out in \cite[Remark 30]{MT1}, and also for $4123$:
+the affine permutation $[-1,4]$ avoids both patterns, and it is not decomposable. In a second paper \cite{MT2} they determined the
+asymptotic number of the affine permutations with $|w(q)-q|<n$ for all $q$ that avoid a decreasing pattern.
+
+Ehrenborg, Kitaev and Steingr\'imsson \cite[Theorem 4.2]{EKS} refined the count for $312$ by the number of places at which all
+earlier values are smaller than all later ones. Jones \cite{Jones} showed that for fixed $n$ and $p$ the generating function by
+length of the affine permutations of period $n$ that avoid $p$ is rational. Barkley and Defant \cite{BD} and Li \cite{Li} study
+pattern avoidance for translation-invariant total orders of $\ZZ$. The affine permutations correspond to those orders in which
+$a$ comes before $a+n$ for all $a$ and only finitely many integers lie between any two. Li counts the orders, and on the way
+also the affine permutations, that avoid two patterns at the same time, one of length $3$ and one of length $3$ or $4$, but does
+not treat single patterns of length $4$.
+
+\subsection{Results}
+
+We prove Conjecture~\ref{conj:WZ} by an explicit bijection. Let $\WW$ be the set of all pairs $(U,V)$ of words of length $n$
+over the infinite alphabet $\{0,1,2,\dots\}$ such that $U$ and $V$ have the same content and the last letter of $V$ is $0$.
+
+\begin{theorem}\label{thm:main}
+Let $n\ge1$. For every $i\ge1$ there is a bijection $\Phi_i:\aff\to\WW$ with the following property for all $j\ge1$: an
+affine permutation $w\in\aff$ avoids the pattern $\pi(i,j)$ if and only if no letter in the words of $\Phi_i(w)$ is greater
+than $i+j-2$.
+\end{theorem}
+
+\begin{corollary}\label{cor:count}
+The conjecture of Woodhouse and Zizyte is true: for all $i,j,n\ge1$ and $k=i+j-1$ we have $f_n^{\pi(i,j)}=M_k(n)/k$. In
+particular, \eqref{eq:conj2} is true, and together with \cite{MT1} this proves the conjecture of Crites.
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{thm:main}, $f_n^{\pi(i,j)}$ is the number of pairs $(U,V)$ of words of length $n$ over the $k$ letters
+$0,1,\dots,k-1$ that have the same content and for which $V$ ends with $0$. If we exchange the letters $0$ and $x$ in both
+words, the contents remain equal. So the number of pairs in which $V$ ends with $x$ is the same for all $k$ letters $x$.
+Since there are $M_k(n)$ pairs with the same content, it is $M_k(n)/k$. For $k=3$ this is \eqref{eq:conj2}, as we saw above.
+\end{proof}
+
+Together with the results of Crites and of Madras and Troyka, the numbers $f_n^p$ are now known for all patterns $p$ of
+length $4$. Table~\ref{tab:numbers} contains some values for the patterns $\pi(i,j)$.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{llrrrrrrr}
+\toprule
+ & & $n=1$ & $2$ & $3$ & $4$ & $5$ & $6$ & $7$\\
+\midrule
+$k=2$ & $M_2(n)/2$ & 1 & 3 & 10 & 35 & 126 & 462 & 1716\\
+ & $u_2(n)$ & 1 & 2 & 5 & 14 & 42 & 132 & 429\\
+\midrule
+$k=3$ & $M_3(n)/3$ & 1 & 5 & 31 & 213 & 1551 & 11723 & 90945\\
+ & $u_3(n)$ & 1 & 2 & 6 & 23 & 103 & 513 & 2761\\
+\midrule
+$k=4$ & $M_4(n)/4$ & 1 & 7 & 64 & 679 & 7876 & 96784 & 1237888\\
+ & $u_4(n)$ & 1 & 2 & 6 & 24 & 119 & 694 & 4582\\
+\bottomrule
+\end{tabular}
+\caption{The number $M_k(n)/k$ of affine permutations of period $n$ and the number $u_k(n)$ of ordinary permutations of
+$1,\dots,n$ that avoid a pattern $\pi(i,j)$ with $i+j=k+1$.}
+\label{tab:numbers}
+\end{table}
+
+\subsection{Comparison with ordinary permutations}
+
+Let $u_k(n)$ be the number of permutations of $1,2,\dots,n$ that avoid the identity $12\cdots(k+1)$. If $i+j=k+1$, then
+$\pi(i,j)$ is also avoided by exactly $u_k(n)$ permutations of $1,2,\dots,n$. This follows from the theorem of Backelin, West
+and Xin \cite[Theorem 2.1]{BWX} that $12\cdots t\,\sigma$ and $t\cdots21\,\sigma$ are avoided equally often for every
+permutation $\sigma$ of $t+1,\dots,m$: read $\pi(i,j)$ backwards, apply the theorem to the first of the two decreasing blocks,
+rotate the diagram by $180$ degrees and apply the theorem again. For affine permutations the identity plays a different role.
+Every affine permutation contains it, since $w(1)<w(1+n)<w(1+2n)<\cdots$. The other rotations still behave alike.
+
+By a theorem of Gessel \cite{Gessel} we have
+\begin{equation}\label{eq:Gessel}
+  \sum_{n\ge0}u_k(n)\frac{x^{2n}}{n!^2}=\det\bigl(I_{|r-s|}(2x)\bigr)_{1\le r,s\le k},\qquad
+  I_m(2x)=\sum_{l\ge0}\frac{x^{2l+m}}{l!\,(l+m)!} .
+\end{equation}
+On the other hand, \eqref{eq:M} and Corollary~\ref{cor:count} give
+\[
+  1+k\sum_{n\ge1}f_n^{\pi(i,j)}\frac{x^{2n}}{n!^2}=\sum_{n\ge0}M_k(n)\frac{x^{2n}}{n!^2}=I_0(2x)^k ,
+\]
+the product of the diagonal entries of the matrix in \eqref{eq:Gessel}. In terms of words, $u_k(n)$ is by the
+Robinson-Schensted correspondence the number of pairs $(U,V)$ of words of length $n$ over the letters $1,2,\dots,k$ with the same
+content such that in every initial segment of $U$ and of $V$ the letter $l$ occurs at least as often as $l+1$, for $1\le l<k$. For
+affine permutations this condition disappears, and only the last letter of $V$ is prescribed.
+
+Richmond and Shallit \cite{RS} showed that $M_k(n)\sim k^{2n+k/2}(4\pi n)^{(1-k)/2}$ as $n\to\infty$ for every $k\ge2$, while
+$u_k(n)$ is asymptotically equal to a constant times $k^{2n}n^{(1-k^2)/2}$ by a theorem of Regev \cite{Regev}. So the numbers
+$f_n^{\pi(i,j)}$ and $u_k(n)$ have the same growth rate $k^2$, but their quotient grows like $n^{k(k-1)/2}$. This has a
+consequence for a conjecture of Madras and Troyka \cite[Conjecture 7]{MT1}. Let $p$ be a pattern that is not a direct sum of
+shorter patterns, let $b_n$ be the number of affine permutations of period $n$ that avoid $p$ and are \emph{bounded}, which means
+$|w(q)-q|<n$ for all $q$, and let $s_n$ be the number of permutations of $1,\dots,n$ that avoid $p$. The conjecture says that
+$b_n^{1/n}$ and $s_n^{1/n}$ have the same limit. They proved it for decreasing patterns in \cite{MT2} and for the increasing
+oscillations, among them $3142$, in \cite{MT1}.
+
+\begin{corollary}\label{cor:growth}
+The conjecture of Madras and Troyka on bounded affine permutations is true for all patterns $\pi(i,j)$ with $i,j\ge1$. The
+common limit is $(i+j-1)^2$.
+\end{corollary}
+
+\begin{proof}
+Every permutation of $1,\dots,n$ is the window of a bounded affine permutation. If it avoids $\pi(i,j)$, then the affine
+permutation does so, too, because $\pi(i,j)$ is not a direct sum. Hence $u_k(n)\le b_n\le f_n^{\pi(i,j)}$ for $p=\pi(i,j)$
+and $k=i+j-1$, and the $n$th roots of both bounds tend to $k^2$.
+\end{proof}
+
+\subsection{The idea of the proof}
+
+We draw $w$ as the set of points $(q,w(q))$ in the plane. An occurrence of $\pi(i,j)$ consists of an increasing chain of $i$
+points and of an increasing chain of $j$ points to the right of them and below them. Let $Y$ be the set of all corners of
+the unit grid that have an increasing chain of $i$ points on their upper left. Then $w$ avoids $\pi(i,j)$ if and only if no
+corner in $Y$ has an increasing chain of $j$ points on its lower right. The set $Y$ is bounded by a periodic staircase, and a
+periodic lattice path that touches $Y$ only at its extreme corners cuts $w$ into two parts. (For finite permutations Backelin,
+West and Xin cut the diagram in a similar way, along the border of a Ferrers board, in the proof of
+\cite[Proposition 2.3]{BWX}.) The path crosses every column and every row once. So every point of $w$ joins two steps of the
+path, and each of the two parts is a periodic matching. The question is how many arcs cross each other in these matchings.
+
+For finite matchings this is described by labels on the steps, see Chen, Deng, Du, Stanley and Yan \cite{CDDSY} and
+Krattenthaler \cite{Kratt}. The periodic case is simpler: every labeling occurs for which the labels on the openers and on the
+closers of a period are the same up to their order (Proposition~\ref{prop:labels}). This is why no determinant appears in the
+end. The labels form the words $U$ and $V$. The extreme corners of $Y$ are the places where a certain largest label occurs
+(Proposition~\ref{prop:path}), and this makes it possible to go back from the words to $w$.
+
+The proof is self-contained and needs nothing from the theory of growth diagrams. The programs in Section~\ref{sec:programs} check
+the statements for small $n$ and are not used in the proof.
+
+\section{Periodic matchings and labels}\label{sec:labels}
+
+\subsection{Types and matchings}
+
+A \emph{type} consists of \emph{steps}, one for every integer $t$, and each step is either an \emph{opener} or a
+\emph{closer}. It has a period $L\ge2$: the steps $t$ and $t+L$ are of the same kind for all $t$, and among $L$ consecutive
+steps there are as many openers as closers. In this section, periodic means invariant under the translation by $L$. A
+\emph{matching} of this type is a periodic set $F$ of pairs $(s,t)$, where $s$ is an opener, $t$ is a closer and $s<t$, such
+that every step belongs to exactly one of the pairs. The pairs in $F$ are called \emph{arcs}. Up to translations there are
+only $L/2$ arcs, so their lengths $t-s$ are bounded.
+
+A \emph{chain} of size $r$ is a set of $r$ pairs $(s_1,t_1),\dots,(s_r,t_r)$ with $s_1<\dots<s_r$ and $t_1<\dots<t_r$. For a
+set $X$ of pairs let $\inc(X)$ be the largest size of a chain in $X$, and $\inc(\emptyset)=0$. A \emph{place} is a number
+$c\in\ZZ+\frac12$. It lies between two steps. For a set $X$ of pairs let
+\[
+  X(c)=\{(s,t)\in X:\ s<c<t\}
+\]
+be the set of its elements \emph{around} $c$. If $F$ is a matching, then $F(c)$ is finite. A chain of $r$ arcs around some
+place is called an \emph{$r$-crossing}. It consists of arcs with $s_1<\dots<s_r<t_1<\dots<t_r$.
+
+\subsection{Lines and labels}
+
+We draw a type as a lattice path. An opener is a unit step to the right, a closer is a unit step upwards. So openers
+correspond to columns and closers to rows of the grid, and a pair $(s,t)$ of an opener and a closer corresponds to a unit
+square. This square lies above the path if and only if $s<t$. In this case we call it, and the pair, a \emph{cell}. A matching
+is a periodic set of cells that has one element in every column and one in every row.
+
+From every opener $s$ a line goes upwards. It passes the cells $(s,t)$ in the order of growing $t$. From every closer $t$ a
+line goes to the left. It passes the cells $(s,t)$ in the order of falling $s$. Every line carries a \emph{label}, which is a
+nonnegative integer and can change in the cells. If the line of $s$ arrives in the cell $(s,t)$ with the label $a$ and the
+line of $t$ arrives there with the label $b$, then they leave it with the labels $a'$ and $b'$, where
+\begin{equation}\label{eq:rule}
+  a'=b'=a-1\quad\text{if }a=b\ge1,\qquad\qquad a'=a,\ b'=b\quad\text{otherwise.}
+\end{equation}
+In the first case we say that the cell has the \emph{level} $a$. The other cells have no level. See the left side of
+Figure~\ref{fig:labels}. So a label never grows along its line, and in a cell of level $x$ the labels of both lines change
+from $x$ to $x-1$. In particular, a line passes at most one cell of every level.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.62]
+  \begin{scope}[shift={(-10.5,4.2)}]
+    \draw[gray!60] (0,0) rectangle (1,1);
+    \draw[->] (0.5,-0.7) -- (0.5,1.7);
+    \draw[->] (1.7,0.5) -- (-0.7,0.5);
+    \node[font=\scriptsize,right] at (0.5,-0.5) {$a$};
+    \node[font=\scriptsize,right] at (0.5,1.4) {$a$};
+    \node[font=\scriptsize,right] at (1.7,0.5) {$b$};
+    \node[font=\scriptsize,left] at (-0.7,0.5) {$b$};
+    \node[font=\scriptsize,anchor=west] at (2.6,0.5) {$a\ne b$ or $a=b=0$};
+  \end{scope}
+  \begin{scope}[shift={(-10.5,1)}]
+    \draw[gray!60] (0,0) rectangle (1,1);
+    \draw[->] (0.5,-0.7) -- (0.5,1.7);
+    \draw[->] (1.7,0.5) -- (-0.7,0.5);
+    \node[affopen] at (0.5,0.5) {};
+    \node[font=\scriptsize,right] at (0.5,-0.5) {$x$};
+    \node[font=\scriptsize,right] at (0.5,1.4) {$x-1$};
+    \node[font=\scriptsize,right] at (1.7,0.5) {$x$};
+    \node[font=\scriptsize,left] at (-0.7,0.5) {$x-1$};
+    \node[font=\scriptsize,anchor=west] at (2.6,0.5) {level $x\ge2$};
+  \end{scope}
+  \begin{scope}[shift={(-10.5,-2.2)}]
+    \draw[gray!60] (0,0) rectangle (1,1);
+    \draw (0.5,-0.7) -- (0.5,0.5) -- (1.7,0.5);
+    \draw[->,dotted] (0.5,0.5) -- (0.5,1.7);
+    \draw[->,dotted] (0.5,0.5) -- (-0.7,0.5);
+    \node[affdot] at (0.5,0.5) {};
+    \node[font=\scriptsize,right] at (0.5,-0.5) {$1$};
+    \node[font=\scriptsize,right] at (0.5,1.4) {$0$};
+    \node[font=\scriptsize,right] at (1.7,0.5) {$1$};
+    \node[font=\scriptsize,left] at (-0.7,0.5) {$0$};
+    \node[font=\scriptsize,anchor=west] at (2.6,0.5) {level $1$};
+  \end{scope}
+  \fill[gray!14] (-2,-2) -- (0,-2) -- (0,0) -- (2,0) -- (2,2) -- (4,2) -- (4,4) -- (6,4) -- (6,-2) -- cycle;
+  \draw[gray!45,very thin] (-2,-2) grid (6,6);
+  \begin{scope}
+    \clip (-2,-2) rectangle (6,6);
+    \foreach \z in {-4,-2,0,2,4,6} {
+      \draw[affone] (\z+0.5,\z+3.5) -- (\z+0.5,\z+1.5) -- (\z-1.5,\z+1.5);
+      \draw[affone] (\z+1.5,\z) -- (\z+1.5,\z+0.5) -- (\z+2,\z+0.5);
+      \draw[afftwo] (\z+0.5,\z) -- (\z+0.5,\z+1.5) -- (\z+2,\z+1.5);
+    }
+  \end{scope}
+  \draw[affpath] (-2,-2) -- (0,-2) -- (0,0) -- (2,0) -- (2,2) -- (4,2) -- (4,4) -- (6,4) -- (6,6);
+  \foreach \x/\y in {-0.5/-1.5, 1.5/0.5, 3.5/2.5, 5.5/4.5, -1.5/1.5, 0.5/3.5, 2.5/5.5} \node[affdot] at (\x,\y) {};
+  \foreach \x/\y in {-1.5/-0.5, 0.5/1.5, 2.5/3.5, 4.5/5.5} \node[affopen] at (\x,\y) {};
+  \foreach \z in {-2,0,2,4} {
+    \node[font=\scriptsize] at (\z+0.5,\z-0.4) {$2$};
+    \node[font=\scriptsize] at (\z+1.5,\z-0.4) {$1$};
+    \node[font=\scriptsize] at (\z+2.35,\z+0.5) {$1$};
+    \node[font=\scriptsize] at (\z+2.35,\z+1.5) {$2$};
+  }
+\end{tikzpicture}
+\caption{Left: the rule for the labels. The line of the opener comes from below, the line of the closer from the right. Right:
+the type with the period opener, opener, closer, closer and the labels $2,1,1,2$. Double lines have the label $2$, simple lines
+the label $1$, and lines with the label $0$ are not drawn. White points are cells of level $2$, black points are cells of level
+$1$, that is, arcs of the matching.}
+\label{fig:labels}
+\end{figure}
+
+A \emph{labeling} $W$ of a type is a periodic function that gives every step a label in $\{1,2,3,\dots\}$. We let the line
+of every step begin with the label of this step and apply \eqref{eq:rule} in all cells. This determines the labels
+everywhere: with which labels the lines of $s$ and $t$ arrive in the cell $(s,t)$ depends only on the cells $(s,t')$ with
+$s<t'<t$ and on the cells $(s',t)$ with $s<s'<t$. So we can treat the cells in the order of growing $t-s$. The labeling $W$
+is called \emph{balanced} if among $L$ consecutive steps every label occurs on as many openers as closers.
+
+\begin{lemma}\label{lem:zero}
+Let $W$ be a balanced labeling. Then every line gets the label $0$ in some cell. The cells of level $1$ form a matching.
+\end{lemma}
+
+\begin{proof}
+Since the labels on a line do not grow, every line has a final label, which it keeps from some cell on. If a line begins
+with the label $l$ and has the final label $e$, then it passes exactly one cell of each of the levels
+$l,l-1,\dots,e+1$, and no other cell that has a level. For $x\ge1$ let $A_x$ be the number of openers among $L$
+consecutive steps whose label in $W$ is at least $x$. For the closers we get the same number, because $W$ is balanced. Let
+$N_x$ be the number of cells of level $x$ up to translation. It is finite, since every line passes at most one such cell, and
+every such cell lies on the line of one opener and on the line of one closer. So among $L$ consecutive steps the final label is
+at least $x$ for exactly $A_x-N_x$ openers and for equally many closers. Hence every final label occurs on as many openers as
+closers.
+
+Suppose that the line of some opener $s$ has a final label $x\ge1$. Then there is a closer $t$ whose line has the final
+label $x$, too. The same is true for the closers $t+mL$ with $m\in\ZZ$, and the number of cells that such a line passes
+before it gets its final label does not depend on $m$. If $m$ is large, then both the line of $s$ and the line of $t+mL$
+have passed many cells before they meet in the cell $(s,t+mL)$, so they arrive there with their final label $x$. But then
+\eqref{eq:rule} changes the labels to $x-1$, a contradiction. So all lines of openers have the final label $0$, and hence
+also all lines of closers.
+
+Every line begins with a label that is at least $1$ and ends with the label $0$. So it passes exactly one cell of level
+$1$, that is, every step belongs to exactly one such cell. The set of these cells is periodic, since $W$ is.
+\end{proof}
+
+We write $F_W$ for the matching that consists of the cells of level $1$. The right side of Figure~\ref{fig:labels} shows an
+example with $L=4$. The steps $1,2,3,4$ are opener, opener, closer, closer and have the labels $2,1,1,2$. The lines of $2$ and
+$3$ meet with the labels $1$ and $1$, so $(2,3)$ is an arc. The lines of $1$ and $4$ meet with the labels $2$ and $2$. After this
+both have the label $1$, and the line of $1$ goes on until it meets the line of the closer $8$, which has lost one unit at its
+meeting with the line of $5$. So the other arcs are $(1,8)$ and its translates. The arcs $(1,8)$ and $(5,12)$ form a
+$2$-crossing.
+
+\subsection{Chains and levels}
+
+\begin{lemma}\label{lem:levels}
+Let $W$ be a balanced labeling, let $S_x$ be the set of the cells of level $x$ for $x\ge1$, and let $F=F_W=S_1$. For every
+place $c$ the number $\inc(F(c))$ is the largest $x$ for which $S_x(c)$ is not empty, and it is $0$ if there is no such $x$.
+\end{lemma}
+
+\begin{proof}
+We fix $c$ and show two statements for every $x\ge1$.
+\begin{enumerate}
+\item[(a)] If $S_x(c)$ contains a chain of size $r\ge2$, then $S_{x+1}(c)$ contains a chain of size $r-1$.
+\item[(b)] If $S_{x+1}(c)$ contains a chain of size $r-1\ge1$, then $S_x(c)$ contains a chain of size $r$.
+\end{enumerate}
+Let $h$ be the largest $x$ for which $S_x(c)$ is not empty. (If there is none, then $F(c)$ is empty.) By (b) the sets
+$S_1(c),\dots,S_h(c)$ are not empty. Since $S_{h+1}(c)$ is empty, (a) shows $\inc(S_h(c))=1$. For $x<h$ the two
+statements together give $\inc(S_x(c))=\inc(S_{x+1}(c))+1$. Hence $\inc(S_1(c))=h$, which is the claim.
+
+\medskip
+\emph{Proof of} (a). Let $(s,t)$ and $(s',t')$ be elements of $S_x(c)$ with $s<s'$ and $t<t'$. We show that there is a cell
+$(q,h)$ of level $x+1$ with $s<q\le s'$ and $t\le h<t'$. It lies around $c$, because $q\le s'<c<t\le h$. If we do this for all
+pairs of consecutive elements of a chain of size $r$, then the intervals for $q$ follow one another without overlap, and so
+do the intervals for $h$. Hence the cells that we find form a chain of size $r-1$.
+
+Suppose that there is no such cell $(q,h)$. The line of $s'$ arrives in the cell $(s',t')$ with the label $x$. Before this it
+has passed the cells $(s',h)$ with $t\le h<t'$, and none of them has the level $x+1$. A label can become $x$ only in a cell of
+level $x+1$. So the line of $s'$ has left all these cells with the label $x$, in particular the cell $(s',t)$. In the same
+way, the line of $t$ arrives in the cell $(s,t)$ with the label $x$, and before this it has passed the cells $(q,t)$ with
+$s<q\le s'$, none of which has the level $x+1$. So it has left the cell $(s',t)$ with the label $x$, too. But by
+\eqref{eq:rule} two lines can leave a cell with the same label $x\ge1$ only if they have arrived there with the labels $x+1$
+and $x+1$. So the cell $(s',t)$ has the level $x+1$, a contradiction.
+
+\medskip
+\emph{Proof of} (b). Let $(q_1,h_1),\dots,(q_{r-1},h_{r-1})$ be a chain in $S_{x+1}(c)$, in increasing order. The lines of
+$q_l$ and $h_l$ leave the cell $(q_l,h_l)$ with the label $x\ge1$, and by Lemma~\ref{lem:zero} they get the label $0$ later.
+So each of them passes a cell of level $x$ after the cell $(q_l,h_l)$. For the line of $q_l$ this is a cell $(q_l,h_l^*)$ with
+$h_l^*>h_l$, and for the line of $h_l$ it is a cell $(q_l^*,h_l)$ with $q_l^*<q_l$.
+
+We claim that for $1\le l\le r-2$ there is a cell $(q,h)$ of level $x$ with $q_l\le q<q_{l+1}$ and $h_l<h\le h_{l+1}$. Suppose
+that there is none. Then the cell $(q_l,h_l^*)$ does not satisfy these conditions, and so $h_l^*>h_{l+1}$. Hence the line of
+$q_l$ arrives in the cell $(q_l,h_{l+1})$ with the label $x$. The cell $(q_{l+1}^*,h_{l+1})$ does not satisfy the conditions
+either, and so $q_{l+1}^*<q_l$. Hence the line of $h_{l+1}$ arrives in the cell $(q_l,h_{l+1})$ with the label $x$, too. So this
+cell has the level $x$. But it satisfies the conditions, a contradiction.
+
+We choose such a cell for every $l$ with $1\le l\le r-2$, put the cell $(q_1^*,h_1)$ before them and the cell
+$(q_{r-1},h_{r-1}^*)$ after them. By the inequalities above this is a chain of size $r$ of cells of level $x$. Their first
+entries are at most $q_{r-1}<c$ and their second entries are at least $h_1>c$. So they lie around $c$.
+\end{proof}
+
+\begin{corollary}\label{cor:largest}
+The largest label of a balanced labeling $W$ is the largest $r$ for which $F_W$ has an $r$-crossing.
+\end{corollary}
+
+\begin{proof}
+Let $h$ be the largest label of $W$. No cell has a level greater than $h$. A line that begins with the label $h$ ends with
+the label $0$ and therefore passes a cell $(s,t)$ of level $h$. This cell lies around the places between $s$ and $t$. So the
+claim follows from Lemma~\ref{lem:levels}.
+\end{proof}
+
+\subsection{From matchings to labels}
+
+\begin{proposition}\label{prop:labels}
+For every type the map $W\mapsto F_W$ is a bijection from the balanced labelings onto the matchings.
+\end{proposition}
+
+\begin{proof}
+The rule \eqref{eq:rule} can be used backwards. The labels $a,b$ with which the lines arrive in a cell can be recovered from
+the labels $a',b'$ with which they leave it, if we know in addition whether the cell has the level $1$:
+\begin{equation}\label{eq:back}
+  a=b=1\ \text{ if the level is }1,\qquad a=b=a'+1\ \text{ if }a'=b'\ge1,\qquad a=a',\ b=b'\ \text{ otherwise.}
+\end{equation}
+The level can be $1$ only if $a'=b'=0$. Under this condition \eqref{eq:back} always gives labels $a,b$ to which \eqref{eq:rule}
+assigns the labels $a',b'$ and the level $1$ or not, as prescribed.
+
+Let $F$ be a matching, and let $D$ be the largest length of its arcs. We construct labels on all lines, beginning at their
+far ends. In the cells with $t-s>D$ all labels are $0$. Then we treat the cells $(s,t)$ with $t-s=D,D-1,\dots,1$, in the order
+of falling $t-s$, by \eqref{eq:back}, where the cells of level $1$ have to be the arcs of $F$. When we come to the cell
+$(s,t)$, we know with which labels the two lines leave it, because these are the labels with which they arrive in the next
+cells on their ways, and for these cells the difference is larger. If $(s,t)$ is an arc of $F$, then both labels are $0$, as
+required: in the backward direction a label $0$ can change only in an arc of $F$, and every line passes only one of them. After
+this arc, still in the backward direction, the label is at least $1$. So we get a labeling $W$ from the labels at the beginnings
+of the lines. It is periodic, since $F$ is.
+
+By construction all labels satisfy \eqref{eq:rule}. In the forward direction, a line that begins with the label $l$ ends with
+the label $0$ and passes exactly one cell of each of the levels $1,\dots,l$. So for every $x\ge1$ the number of openers among
+$L$ consecutive steps whose label is at least $x$ is the number of cells of level $x$ up to translation, and the same holds
+for the closers. Hence $W$ is balanced, and $F_W=F$ by construction.
+
+Now let $F=F_W$ for a balanced labeling $W$. Every line has the label $0$ after its arc, so in the cells with $t-s>D$ all
+labels are $0$. Therefore the construction gives back the labels that belong to $W$. So the two maps are inverse to each other.
+\end{proof}
+
+A type with $d$ openers in a period has $M_r(d)$ balanced labelings with labels in $\{1,\dots,r\}$. So by
+Corollary~\ref{cor:largest} and Proposition~\ref{prop:labels} it has exactly $M_r(d)$ matchings without an $(r+1)$-crossing,
+whatever the order of the openers and closers is.
+
+\subsection{Relation to growth diagrams}
+
+The rule \eqref{eq:rule} is Fomin's local rule for the Robinson-Schensted correspondence \cite{Fomin}, with labels on lines
+instead of partitions at the corners of the grid. For a corner $c$ on the path or above it let $\Lambda_l(c)$ be the number of
+openers to the left of $c$ whose lines have the label $l$ at the height of $c$. Then $(\Lambda_1(c),\Lambda_2(c),\dots)$ is a
+partition, and when $c$ moves across a line with the label $l\ge1$, its $l$th part changes by one. For these partitions
+\eqref{eq:rule} and \eqref{eq:back} are, up to a reflection of the picture, the backward and the forward rules in
+\cite[Section 2]{Kratt}, Proposition~\ref{prop:labels} is a periodic version of \cite[Theorem 1]{Kratt}, and
+Lemma~\ref{lem:levels} is a part of Greene's theorem \cite{Greene} in the form of \cite[Theorem 2]{Kratt}. In the finite case one
+has to require that all $\Lambda(c)$ are partitions, and in the periodic case this condition disappears. The cells of level $1$,
+$2$, $3$ and so on are the points in Viennot's geometric construction \cite{Viennot}, and labels on lines appear in
+\cite{ViennotEdge}.
+
+Closest to this section is the work of Huang and Zhang \cite{HZ}, who fill the whole diagram of an extended affine permutation
+with labeled lines that follow the same rule. There the lines run through the whole plane, and the permutation is described by two
+tabloids, a partition and an integer. Here a type has cells only on one side of the path. So every line comes to an end, the
+labels on the path are enough, and they can be prescribed freely as long as they are balanced. Imamura, Mucciconi and Sasamoto
+\cite{IMS} use shadow lines on a cylinder to study pairs of skew tableaux. Elizalde \cite{Elizalde} shows with cylindric growth
+diagrams that the number of certain walks from a given point in a simplex does not depend on the order of the forward and the
+backward steps, just as $M_r(d)$ above does not depend on the order of the openers and closers. Dobner \cite{Dobner} uses growth
+diagrams for a bijection from the ordinary permutations that avoid both $d\cdots21(d+1)$ and $12\cdots(l+1)$ to pairs of
+cylindric tableaux.
+
+\section{The path of an affine permutation}\label{sec:path}
+
+\subsection{Points and corners}
+
+In this section and the next one we drop the second condition in \eqref{eq:affine}. Let $\eaff$ be the set of all bijections
+$w:\ZZ\to\ZZ$ with $w(q+n)=w(q)+n$ for all $q$. We draw $w\in\eaff$ as the set of the points $(q,w(q))$. The point $(q,h)$ lies in
+column $q$ and in row $h$. Every column and every row contains exactly one point of $w$, and the set of the points is
+invariant under the translation by $(n,n)$. From now on, \emph{periodic} refers to this translation. The numbers $w(q)-q$ take
+only finitely many values.
+
+A \emph{corner} is a point $c=(q+\frac12,h+\frac12)$ with $q,h\in\ZZ$. Let $\NW(c)$ be the set of the points of $w$ in the
+columns up to $q$ and in the rows above $h$, and let $\SE(c)$ be the set of the points of $w$ in the columns after $q$ and in
+the rows up to $h$. Both sets are finite. A chain of points is a set of points in which the columns and the rows grow
+together, as in Section~\ref{sec:labels}. Then
+\begin{equation}\label{eq:corner}
+  \text{$w$ contains $\pi(i,j)$ if and only if $\inc(\NW(c))\ge i$ and $\inc(\SE(c))\ge j$ for some corner $c$.}
+\end{equation}
+Indeed, an occurrence of $\pi(i,j)$ consists of a chain of $i$ points and of a chain of $j$ points that lie to the right of
+all of them and below all of them, and then there is a corner between the two chains.
+
+\subsection{The region and its extreme corners}
+
+We fix $i\ge1$ and $w\in\eaff$. Let $Y$ be the set of all corners $c$ with $\inc(\NW(c))\ge i$. If a corner moves to the right
+or downwards, then $\NW(c)$ can only become larger. So with every corner $Y$ contains all corners that are weakly to the right
+of it and weakly below it. For $q\in\ZZ$ let $g(q)$ be the largest integer $h$ for which $(q+\frac12,h+\frac12)$ belongs to $Y$.
+This number exists: with $c=(q+\frac12,h+\frac12)$, the set $\NW(c)$ contains the chain of the points $(q-en,w(q)-en)$ with
+$0\le e<i$ if $h$ is small enough, and it is empty if $h$ is large enough. We have $g(q)\le g(q+1)$ and $g(q+n)=g(q)+n$.
+
+Let $\dots<p_0<p_1<p_2<\cdots$ be all integers $q$ with $g(q-1)<g(q)$, and let
+\[
+  v_m=g(p_m)+1,\qquad\kappa_m=\bigl(p_m+\tfrac12,\ v_m-\tfrac12\bigr)\qquad(m\in\ZZ).
+\]
+Thus $g(q)=v_m-1$ for $p_m\le q<p_{m+1}$, we have $v_m<v_{m+1}$ for all $m$, and $Y$ consists of all corners that are weakly to
+the right of and weakly below one of the corners $\kappa_m$. We call the columns $p_m$ and the rows $v_m$ \emph{special} and all
+others \emph{ordinary}. If $a$ is the number of special columns among $n$ consecutive columns, then $a\ge1$,
+$p_{m+a}=p_m+n$ and $v_{m+a}=v_m+n$.
+
+\subsection{The path}
+
+Let $\beta$ be the lattice path that runs from the lower left to the upper right and consists of the following steps, in this
+order, for all $m\in\ZZ$:
+\begin{equation}\label{eq:path}
+\begin{aligned}
+  &\text{to the right through the column $p_m$,}\\
+  &\text{upwards through the row $v_m$,}\\
+  &\text{to the right through the ordinary columns between $p_m$ and $p_{m+1}$,}\\
+  &\text{upwards through the ordinary rows between $v_m$ and $v_{m+1}$.}
+\end{aligned}
+\end{equation}
+Between the first two of these steps it is at the corner $\kappa_m$. The path is periodic, and it crosses every column and every
+row exactly once. Figure~\ref{fig:path} shows an example.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.47]
+  \fill[gray!20] (-2,-4) -- (-2,-3) -- (1,-3) -- (1,-2) -- (2,-2) -- (2,1) -- (5,1) -- (5,2) -- (6,2) -- (6,5) -- (9,5) -- (9,6)
+    -- (10,6) -- (10,-4) -- cycle;
+  \draw[gray!50,very thin] (-3,-4) grid (10,10);
+  \draw[affone] (-2.5,1.5) -- (-2.5,-2.5) -- (-3,-2.5);
+  \draw[affone] (-0.5,-2) -- (-0.5,-1.5) -- (0.5,-1.5);
+  \draw[affone] (0.5,-1.5) -- (0.5,-0.5) -- (1,-0.5);
+  \draw[affone] (-2.5,1.5) -- (1.5,1.5);
+  \draw[affone] (1.5,1.5) -- (1.5,5.5) -- (5.5,5.5);
+  \draw[affone] (3.5,2) -- (3.5,2.5) -- (4.5,2.5);
+  \draw[affone] (4.5,2.5) -- (4.5,3.5) -- (5,3.5);
+  \draw[affone] (5.5,5.5) -- (5.5,9.5) -- (9.5,9.5);
+  \draw[affone] (7.5,6) -- (7.5,6.5) -- (8.5,6.5);
+  \draw[affone] (8.5,6.5) -- (8.5,7.5) -- (9,7.5);
+  \draw[affone] (9.5,9.5) -- (9.5,10);
+  \draw[affone] (-3,-3.5) -- (-1.5,-3.5) -- (-1.5,-2);
+  \draw[affone] (1,0.5) -- (2.5,0.5) -- (2.5,2);
+  \draw[affone] (5,4.5) -- (6.5,4.5) -- (6.5,6);
+  \draw[affone] (9,8.5) -- (10,8.5);
+  \draw[afftwo] (-2.5,-3) -- (-2.5,-2.5) -- (-2,-2.5);
+  \draw[afftwo] (0.5,-2) -- (0.5,-1.5) -- (1,-1.5);
+  \draw[afftwo] (1.5,1) -- (1.5,1.5) -- (2,1.5);
+  \draw[afftwo] (4.5,2) -- (4.5,2.5) -- (5,2.5);
+  \draw[afftwo] (5.5,5) -- (5.5,5.5) -- (6,5.5);
+  \draw[afftwo] (8.5,6) -- (8.5,6.5) -- (9,6.5);
+  \draw[afftwo] (9.5,9) -- (9.5,9.5) -- (10,9.5);
+  \draw[affpath] (-3,-4) -- (-3,-3) -- (-2,-3) -- (-2,-2) -- (1,-2) -- (1,1) -- (2,1) -- (2,2) -- (5,2) -- (5,5) -- (6,5)
+    -- (6,6) -- (9,6) -- (9,9) -- (10,9) -- (10,10);
+  \foreach \x/\y in {-2/-3, 1/-2, 2/1, 5/2, 6/5, 9/6, 10/9} \node[affcorner] at (\x,\y) {};
+  \foreach \x/\y in {-2.5/1.5, -0.5/-1.5, 0.5/-0.5, 1.5/5.5, 3.5/2.5, 4.5/3.5, 5.5/9.5, 7.5/6.5, 8.5/7.5}
+    \node[affdot] at (\x,\y) {};
+  \foreach \x/\y in {-1.5/-3.5, 2.5/0.5, 6.5/4.5} \node[affopen] at (\x,\y) {};
+  \foreach \x/\y in {-2/0, -1/2, 0/1, 1/0, 2/0, 3/2, 4/1, 5/0, 6/0, 7/2, 8/1, 9/0, 10/0} {
+    \node[font=\scriptsize] at (\x-0.5,-4.6) {$\y$};
+    \node[font=\tiny,gray] at (\x-0.5,-5.5) {$\x$};
+  }
+  \foreach \x/\y in {-3/2, -2/0, -1/0, 0/1, 1/2, 2/0, 3/0, 4/1, 5/2, 6/0, 7/0, 8/1, 9/2, 10/0} {
+    \node[font=\scriptsize] at (-3.6,\x-0.5) {$\y$};
+    \node[font=\tiny,gray] at (-4.6,\x-0.5) {$\x$};
+  }
+  \node[anchor=west,font=\scriptsize] at (10.1,-4.6) {color};
+  \node[anchor=west,font=\scriptsize,gray] at (10.1,-5.5) {column};
+  \node[anchor=west,rotate=90,font=\scriptsize] at (-3.6,10.2) {color};
+  \node[anchor=west,rotate=90,font=\scriptsize,gray] at (-4.6,10.2) {row};
+  \node at (4.5,4.4) {$\beta$};
+  \node at (7.5,0) {$Y$};
+\end{tikzpicture}
+\caption{The affine permutation $w=[0,6,1,3]$ of period $4$ and its path $\beta$ for $i=2$. The set $Y$ consists of the corners in
+the gray region and on its border, and the black squares are its extreme corners $\kappa_m$. The black points are outer, the white
+points are inner. Every point is joined to the steps of the path through its column and through its row. Double lines have the
+label $2$, simple lines have the label $1$. The colors are defined in Section~\ref{sec:bijection}.}
+\label{fig:path}
+\end{figure}
+
+\begin{lemma}\label{lem:border}
+\begin{enumerate}
+\item[(a)] The corners $\kappa_m$ are the only corners on $\beta$ that belong to $Y$.
+\item[(b)] For every corner $c\notin Y$ there is a corner $c'\notin Y$ on $\beta$ with $\NW(c)\subseteq\NW(c')$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) A corner on $\beta$ after $\kappa_m$ and before $\kappa_{m+1}$ is of the form $(q+\frac12,h+\frac12)$ with
+$p_m\le q<p_{m+1}$ and $h\ge v_m$. Since $g(q)=v_m-1<h$, it does not belong to $Y$.
+
+(b) Let $c=(q+\frac12,h+\frac12)$. Then $g(q)<h$. Let $q'$ be the largest integer with $g(q')<h$. Then $q'\ge q$ and
+$g(q')<h\le g(q'+1)$. So $q'+1=p_{m+1}$ for some $m$, and $v_m-1<h\le v_{m+1}-1$. This shows that the corner
+$c'=(q'+\frac12,h+\frac12)$ lies on $\beta$, namely on the last part of \eqref{eq:path} or at one of its ends. It does not
+belong to $Y$, because $g(q')<h$, and it is weakly to the right of $c$ at the same height.
+\end{proof}
+
+\subsection{Outer and inner points}
+
+The path crosses the column and the row of every point $(q,h)$ of $w$. We call the point \emph{outer} if $\beta$ crosses the
+column $q$ before the row $h$, and \emph{inner} if $\beta$ crosses the row $h$ before the column $q$. So the outer points lie
+above the path and the inner points lie below it.
+
+We number the steps of $\beta$ through all those columns and rows that contain outer points, in the order of the path, and we
+call the columns openers and the rows closers. In a period there are as many openers as closers. Thus we get a type, and the
+outer points, as pairs of a column and a row, form a matching $\Fout$ of this type. Every corner $c$ on $\beta$ determines a
+place of the type, and every place comes from at least one corner. We write $\Fout(c)$ for the set of the arcs around this
+place. It consists of the points whose column is crossed before $c$ and whose row is crossed after $c$. Hence
+\begin{equation}\label{eq:NW}
+  \Fout(c)=\NW(c)\quad\text{for every corner $c$ on $\beta$.}
+\end{equation}
+Since the path crosses the columns in increasing order and the rows in increasing order, the word chain has the same meaning on
+both sides.
+
+For the inner points we exchange the roles. The rows with inner points are the openers, the columns with inner points are the
+closers, and the inner points, as pairs of a row and a column, form a matching $\Fin$ of this type. (The pictures of
+Section~\ref{sec:labels} have to be reflected in a diagonal line. If there are no inner points, then $\Fin$ and its labeling
+$\Win$ below are empty.) For a corner $c$ on $\beta$ the arcs around $c$ are now the points whose row is crossed before $c$ and
+whose column is crossed after $c$. Hence
+\begin{equation}\label{eq:SE}
+  \Fin(c)=\SE(c)\quad\text{for every corner $c$ on $\beta$.}
+\end{equation}
+
+By Proposition~\ref{prop:labels} there are unique balanced labelings $\Wout$ and $\Win$ to which the matchings $\Fout$ and
+$\Fin$ belong. So every column and every row has a label in one of the two labelings.
+
+\begin{proposition}\label{prop:path}
+\begin{enumerate}
+\item[(a)] All special columns and rows contain outer points, and they have the label $i$ in $\Wout$. All other labels in $\Wout$
+are at most $i-1$.
+\item[(b)] Let $j\ge1$. Then $w$ avoids $\pi(i,j)$ if and only if all labels in $\Win$ are at most $j-1$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Let $c$ be the corner on $\beta$ just before $\kappa_m$. By Lemma~\ref{lem:border} we have $\kappa_m\in Y$ and $c\notin Y$, so
+$\NW(\kappa_m)\ne\NW(c)$. These two sets can differ only in the point in the column $p_m$. So this point belongs to
+$\NW(\kappa_m)$, and by \eqref{eq:NW} it is outer. In the same way we compare $\kappa_m$ with the corner just after it and see
+that the point in the row $v_m$ is outer. So the column $p_m$ is an opener and the row $v_m$ is a closer in the type of $\Fout$, and
+the closer follows directly after the opener. Hence $(p_m,v_m)$ is a cell of this type, and it is the first cell on the line of
+$p_m$ and on the line of $v_m$. We call these cells special, too.
+
+Consider a cell $(q,h)$ of this type that is not special. We claim that its level is at most $i-1$, if it has a level. (For
+$i=1$ this says that it has no level.) On $\beta$ there is a corner $c\notin Y$ after the step through $q$ and before the step
+through $h$. For otherwise all corners between these two steps are of the form $\kappa_l$. Since two consecutive corners on
+$\beta$ are never both of this form, there is only one corner between the two steps, and it is some $\kappa_l$. But then
+$q=p_l$ and $h=v_l$. So there is such a corner $c$, and \eqref{eq:NW} gives $\inc(\Fout(c))=\inc(\NW(c))\le i-1$. The cell
+$(q,h)$ lies around $c$, so the claim follows from Lemma~\ref{lem:levels}.
+
+On the other hand, $\inc(\Fout(\kappa_m))=\inc(\NW(\kappa_m))\ge i$. So Lemma~\ref{lem:levels} says that a cell around $\kappa_m$
+has a level $x\ge i$. By what we have just seen, this cell is special, and $(p_m,v_m)$ is the only special cell around
+$\kappa_m$. Since it is the first cell on both lines, the labels of $p_m$ and $v_m$ in $\Wout$ are equal to $x$. If $x>i$, then the
+line of $p_m$ would later pass a cell of level $x-1\ge i$. That cell would not be special, which contradicts the claim. So
+$x=i$. Finally, if an ordinary column or row had a label $\ge i$ in $\Wout$, then its line would pass a cell of level $i$. This
+cell would not be special, since it lies in an ordinary column or row, and again we have a contradiction.
+
+(b) By \eqref{eq:corner}, $w$ avoids $\pi(i,j)$ if and only if $\inc(\SE(c))\le j-1$ for all $c\in Y$. Every corner in $Y$ is weakly
+to the right of and weakly below some $\kappa_m$, and then $\SE(c)\subseteq\SE(\kappa_m)$. So by \eqref{eq:SE} the condition is that
+$\inc(\Fin(\kappa_m))\le j-1$ for all $m$. We show that this holds if and only if $\inc(\Fin(c))\le j-1$ for all corners $c$ on
+$\beta$, that is, if and only if $\Fin$ has no $j$-crossing. By Corollary~\ref{cor:largest} this proves (b).
+
+Let $c$ be a corner on $\beta$ that lies between $\kappa_m$ and $\kappa_{m+1}$. By (a) the special columns and rows contain no inner
+points. So by \eqref{eq:path} the steps between $\kappa_m$ and $\kappa_{m+1}$ that belong to the type of $\Fin$ are first some
+closers (columns) and then some openers (rows). If there is no opener between $\kappa_m$ and $c$, then an arc that begins
+before $c$ and ends after $c$ also begins before $\kappa_m$ and ends after $\kappa_m$. So $\Fin(c)\subseteq\Fin(\kappa_m)$. Otherwise
+there is no closer between $c$ and $\kappa_{m+1}$, and in the same way we get $\Fin(c)\subseteq\Fin(\kappa_{m+1})$. In both cases
+$\inc(\Fin(c))\le j-1$ if this is true for all $\kappa_m$.
+\end{proof}
+
+In the example of Figure~\ref{fig:path} the special columns in one period are $1$ and $2$, with the special rows $-1$ and $2$. The
+path crosses, in this order, the column $1$, the rows $-1$, $0$, $1$, the column $2$, the row $2$ and the columns $3$, $4$. The
+inner points are $(3,1)$ and its translates. The matching $\Fin$ has no $2$-crossing, so all labels in $\Win$ are $1$, and by
+Proposition~\ref{prop:path}(b) the affine permutation $[0,6,1,3]$ avoids $3412=\pi(2,2)$.
+
+\section{The bijection}\label{sec:bijection}
+
+\subsection{Colors}
+
+Let $i\ge1$ and $w\in\eaff$. With the notation of Section~\ref{sec:path} we give every column and every row a \emph{color} in
+$\{0,1,2,\dots\}$.
+\begin{enumerate}
+\item[(i)] The special columns and rows get the color $0$.
+\item[(ii)] An ordinary column or row that contains an outer point gets its label in $\Wout$ as its color. By
+Proposition~\ref{prop:path}(a) this is one of the numbers $1,\dots,i-1$.
+\item[(iii)] A column or row that contains an inner point gets the color $i-1+x$, where $x\ge1$ is its label in $\Win$.
+\end{enumerate}
+Let $A(q)$ be the color of the column $q$, let $B(h)$ be the color of the row $h$, and let $s(p_m)=v_m$ for all $m\in\ZZ$. The
+functions $A$ and $B$ have the period $n$. Since $\Wout$ and $\Win$ are balanced, and since there are as many special columns as
+special rows in a period, every color occurs equally often among $A(1),\dots,A(n)$ and among $B(1),\dots,B(n)$.
+
+Let $\XX$ be the set of all triples $(A,B,s)$ with the following properties. $A$ and $B$ are functions from $\ZZ$ to
+$\{0,1,2,\dots\}$ with period $n$, the words $A(1)\cdots A(n)$ and $B(1)\cdots B(n)$ have the same content, and the letter $0$
+occurs in them. Moreover, $s$ is an increasing bijection from $\{q:A(q)=0\}$ to $\{h:B(h)=0\}$ with $s(q+n)=s(q)+n$.
+
+\begin{proposition}\label{prop:colors}
+Let $i\ge1$. The map $\Psi_i:\eaff\to\XX$ that sends $w$ to the triple $(A,B,s)$ defined above is a bijection. For every
+$j\ge1$, $w$ avoids $\pi(i,j)$ if and only if all colors of $w$ are at most $i+j-2$.
+\end{proposition}
+
+\begin{proof}
+The last statement follows from Proposition~\ref{prop:path}(b), because the colors in (i) and (ii) are at most $i-1\le i+j-2$, and
+those in (iii) are at most $i+j-2$ if and only if the labels in $\Win$ are at most $j-1$.
+
+\medskip
+\emph{The inverse map.} Let $(A,B,s)\in\XX$. Let $\dots<p_0<p_1<p_2<\cdots$ be the integers $q$ with $A(q)=0$, and put
+$v_m=s(p_m)$. We call these columns $p_m$ and rows $v_m$ special and define a path $\beta$ by \eqref{eq:path}. It is periodic and
+crosses every column and every row exactly once.
+
+First we take the steps of $\beta$ through all columns and rows whose color is at most $i-1$. We call the columns openers and the
+rows closers, and we give a step with the color $0$ the label $i$ and every other step its color as the label. This is a
+balanced labeling of a type. By Lemma~\ref{lem:zero} it defines a matching $F$. Then we take the steps through all columns and
+rows whose color is at least $i$. We call the rows openers and the columns closers, and we give a step with the color $y$ the
+label $y-i+1$. This labeling is balanced, too, and it defines a matching $F'$, which is empty if there is no color $\ge i$. The
+arcs of $F$ are pairs $(q,h)$ of a column and a row, and the arcs of $F'$ are pairs $(h,q)$ of a row and a column. All these
+points $(q,h)$ together form the diagram of some $w\in\eaff$, because they form a periodic set with exactly one element in every
+column and in every row. The path crosses the column of a point in $F$ before its row, and the row of a point in $F'$ before its
+column.
+
+\medskip
+\emph{The map $\Psi_i$ sends this $w$ to $(A,B,s)$.} For a corner $c$ on $\beta$ the set $\NW(c)$ consists of the points whose
+column is crossed before $c$ and whose row is crossed after $c$. These points belong to $F$, so $\NW(c)=F(c)$. In the type of $F$ the
+steps through $p_m$ and $v_m$ follow one another. So $(p_m,v_m)$ is the first cell on both lines, both lines arrive there with the
+label $i$, and the cell has the level $i$. After it they have the label $i-1$. All other lines have labels at most
+$i-1$. So the cells $(p_m,v_m)$ are the only cells of level $i$, and no cell has a higher level. The cell $(p_m,v_m)$ lies around the
+corner $\kappa_m=(p_m+\frac12,v_m-\frac12)$ and around no other corner on $\beta$. By Lemma~\ref{lem:levels} we get
+$\inc(\NW(\kappa_m))=i$ for all $m$ and $\inc(\NW(c))\le i-1$ for all other corners $c$ on $\beta$.
+
+Let $Y'$ be the set of all corners that are weakly to the right of and weakly below one of the corners $\kappa_m$, and let $Y$ be the
+set of all corners $c$ with $\inc(\NW(c))\ge i$, as in Section~\ref{sec:path}. We have $\kappa_m\in Y$ and hence $Y'\subseteq Y$. The
+proof of Lemma~\ref{lem:border} uses only the shape of the region and the definition \eqref{eq:path} of the path, so it holds for
+$Y'$, too. If $c\notin Y'$, then by part (b) of the lemma there is a corner $c'\notin Y'$ on $\beta$ with
+$\NW(c)\subseteq\NW(c')$. This corner is not one of the $\kappa_m$, so $\inc(\NW(c))\le\inc(\NW(c'))\le i-1$ and $c\notin Y$. Hence
+$Y=Y'$. Therefore the extreme corners of $Y$ are the corners $\kappa_m$, the special columns and rows of $w$ are the $p_m$ and the $v_m$,
+and $\beta$ is the path of $w$. The outer points of $w$ are those in $F$ and the inner points are those in $F'$. By
+Proposition~\ref{prop:labels} the labelings $\Wout$ and $\Win$ are the ones from which we have started. So $\Psi_i(w)=(A,B,s)$.
+
+\medskip
+\emph{The construction gives $w$ back.} Let $w\in\eaff$ and $(A,B,s)=\Psi_i(w)$. Then the path $\beta$ in the construction is the path
+of $w$. By Proposition~\ref{prop:path}(a) the labeling that defines $F$ is $\Wout$, and the labeling that defines $F'$ is $\Win$.
+So $F=\Fout$, $F'=\Fin$, and the construction yields $w$.
+\end{proof}
+
+\subsection{Proof of \texorpdfstring{Theorem~\ref{thm:main}}{the theorem}}
+
+For $w\in\eaff$ let $\tau w\in\eaff$ be the bijection with $(\tau w)(q)=w(q)+1$. Its diagram is the diagram of $w$, moved up by
+one row. So if $\Psi_i(w)=(A,B,s)$, then $\Psi_i(\tau w)=(A,B',s')$ with $B'(h)=B(h-1)$ and $s'(q)=s(q)+1$. We consider the
+orbits of the group $\{\tau^e:e\in\ZZ\}$ on $\eaff$ and choose one element from every orbit in two ways.
+
+First, the sum of $w(q)-q$ over $q=1,\dots,n$ is divisible by $n$, because the numbers $w(1),\dots,w(n)$ belong to different
+classes modulo $n$, and $\tau$ increases it by $n$. So every orbit contains exactly one element for which the sum is $0$, that is,
+exactly one affine permutation. Secondly, let $p$ be the smallest positive special column of $w$. This column is the same for all
+elements of an orbit, and $\tau$ increases $s(p)$ by $1$. So every orbit contains exactly one element with $s(p)=n$.
+
+For an affine permutation $w$ let $w'$ be the element with $s'(p)=n$ in its orbit, let $\Psi_i(w')=(A,B,s')$, and let
+$\Phi_i(w)=(U,V)$ with $U=A(1)A(2)\cdots A(n)$ and $V=B(1)B(2)\cdots B(n)$. The words $U$ and $V$ have the same content, and the
+last letter of $V$ is $B(n)=B(s'(p))=0$. So $\Phi_i(w)\in\WW$.
+
+Conversely, let $(U,V)\in\WW$. This pair determines the functions $A$ and $B$ with period $n$. Let $p$ be the position of the first
+letter $0$ in $U$. Since the sets $\{q:A(q)=0\}$ and $\{h:B(h)=0\}$ have the same number of elements in a period, there is
+exactly one increasing bijection $s'$ between them with $s'(q+n)=s'(q)+n$ and $s'(p)=n$. So by Proposition~\ref{prop:colors} there
+is exactly one $w'\in\eaff$ with $s'(p)=n$ to which the words $U$ and $V$ belong, and there is exactly one affine permutation in its
+orbit. This shows that $\Phi_i$ is a bijection. Finally, $w$ avoids $\pi(i,j)$ if and only if $w'$ does, and by
+Proposition~\ref{prop:colors} this is the case if and only if no letter of $U$ and $V$ is greater than $i+j-2$. \qed
+
+\medskip
+In terms of $w$ itself, $U$ lists the colors of the columns $1,\dots,n$, and $V$ lists the colors of the rows
+$s(p)-n+1,\dots,s(p)$, where $p$ is the smallest positive special column.
+
+\subsection{Examples}
+
+For $w=[0,6,1,3]$ and $i=2$, the example of Figure~\ref{fig:path}, the smallest positive special column is $1$, and $s(1)=-1$. So we
+read the colors of the columns $1,2,3,4$ and of the rows $-4,-3,-2,-1$ and find $\Phi_2([0,6,1,3])=(0021,1200)$. The same pair of
+words is $\Phi_1([1,4,2,3])$ and $\Phi_3([0,7,2,1])$. Since its largest letter is $2$, the affine permutation $[0,6,1,3]$ avoids
+$3412=\pi(2,2)$, $[1,4,2,3]$ avoids $4123=\pi(1,3)$, and $[0,7,2,1]$ avoids $2341=\pi(3,1)$.
+
+Table~\ref{tab:two} shows the bijections for $n=2$ and words with the letters $0,1,2$. One can check it by hand. The affine
+permutations of period $2$ are $[a,3-a]$ with $a\in\ZZ$, and the five in the table avoid each of the patterns $4123$, $3412$ and
+$2341$, because an affine permutation of period $2$ avoids $\pi(i,j)$ if and only if its length, see Section~\ref{sec:length}, is
+at most $i+j-2$. For $n=3$ the three patterns are avoided by different sets of affine permutations.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{ccccc}
+\toprule
+$U$ & $V$ & $\Phi_1^{-1}(U,V)$ & $\Phi_2^{-1}(U,V)$ & $\Phi_3^{-1}(U,V)$\\
+\midrule
+$00$ & $00$ & $[1,2]$ & $[1,2]$ & $[1,2]$\\
+$01$ & $10$ & $[2,1]$ & $[2,1]$ & $[3,0]$\\
+$10$ & $10$ & $[0,3]$ & $[0,3]$ & $[-1,4]$\\
+$02$ & $20$ & $[3,0]$ & $[3,0]$ & $[2,1]$\\
+$20$ & $20$ & $[-1,4]$ & $[-1,4]$ & $[0,3]$\\
+\bottomrule
+\end{tabular}
+\caption{The bijections for $n=2$ and $k=3$.}
+\label{tab:two}
+\end{table}
+
+\section{Remarks and questions}\label{sec:remarks}
+
+\subsection{Special cases}
+
+Let $i=1$. By Proposition~\ref{prop:path}(a) all labels in $\Wout$ are equal to $1$ and belong to special columns and rows. So the
+outer points are the points $(p_m,v_m)$. They are the left-to-right maxima of $w$, that is, the points with no other point on
+their upper left. For $j=1$ the affine permutations that avoid $\pi(i,1)=23\cdots(i+1)1$ are those without inner points.
+
+If $w$ avoids $3412=\pi(2,2)$, then all labels in $\Win$ are $1$, and the labels in $\Wout$ are $2$ for the special steps and $1$
+for the others. After the special cells all labels are $1$. A matching in which all labels are $1$ is found by the rule for
+parentheses: every closer belongs to the last opener before it that is still free. So for this pattern the bijection can be
+described without labels.
+
+\subsection{Refinements and walks}
+
+For $w\in\aff$ and $i\ge1$ let $a_l$ be the number of letters $l$ in the first word of $\Phi_i(w)$. For given numbers $a_0\ge1$
+and $a_1,a_2,\dots\ge0$ with the sum $n$ there are, for every $i$, exactly
+$\frac{a_0}n\bigl(n!/(a_0!\,a_1!\,a_2!\cdots)\bigr)^2$ elements of $\aff$ with these numbers, because among the words with this
+content the fraction $a_0/n$ ends with the letter $0$. The number $a_0$ is the number of special columns in a period. So among
+the affine permutations that avoid $\pi(i,j)$ there are
+\begin{equation}\label{eq:refined}
+  \binom n{a}\binom{n-1}{a-1}M_{k-1}(n-a)\qquad(k=i+j-1\ge2)
+\end{equation}
+with exactly $a$ special columns in a period. For $i=1$ this is the distribution of the number of left-to-right maxima in a
+period, and for $312$ it is $\binom na\binom{n-1}{a-1}$. The refinement in \cite[Theorem 4.2]{EKS} is a different one:
+$\binom{2n-a-1}{n-1}$ of the affine permutations that avoid $312$ have exactly $a$ places in a period at which all earlier values
+are smaller than all later ones.
+
+Let $e_0,\dots,e_{k-1}$ be the unit vectors in $\ZZ^k$, and join every $x\in\ZZ^k$ whose coordinates have the sum $0$ to
+$x+e_0,\dots,x+e_{k-1}$. For $k=3$ this graph is the honeycomb lattice, for $k=4$ the diamond lattice. The pairs $(U,V)$ in $\WW$
+with the letters $0,\dots,k-1$ correspond to the walks from the origin to $e_0$ with the steps
+$+e_{U_1},-e_{V_1},+e_{U_2},-e_{V_2},\dots,-e_{V_{n-1}},+e_{U_n}$. So $f_n^{\pi(i,j)}$ is the number of walks with $2n-1$ steps
+from a vertex to a given neighbor. For $k=3$ this is the sequence A087457 in the OEIS \cite{OEIS}, as Crites noticed.
+
+\subsection{Other bijections}\label{sec:length}
+
+If $i+j=i'+j'$, then $\Phi_{i'}^{-1}\Phi_i$ maps the affine permutations that avoid $\pi(i,j)$ bijectively to those that avoid
+$\pi(i',j')$. It would be interesting to have a direct description without labels, for example by moves that replace the
+occurrences of one pattern by occurrences of another one, as in \cite{BWX}. Such a bijection cannot preserve the length in the
+Coxeter group $\aff$, which is the number of pairs $q<q'$ with $1\le q\le n$ and $w(q)>w(q')$. Already for $n=3$ the numbers of
+elements of length $0,1,2,3,4,5$ are $1,3,6,6,9,6$ for the pattern $4123$ and $1,3,6,9,6,6$ for the pattern $3412$.
+
+We do not know how $\Phi_i$ is related to the affine Robinson-Schensted correspondence of Shi \cite{Shi}. In the form of Chmutov,
+Pylyavskyy and Yudovina \cite{CPY} it describes the elements of $\eaff$ by pairs of tabloids of the same shape, a partition of $n$,
+together with a vector of integers. The pairs $(U,V)$ in Theorem~\ref{thm:main} are pairs of tabloids, too, where the row number
+$l$ contains the positions of the letter $l$. Here there is no vector, but the lengths $a_0,a_1,\dots$ of the rows can be any
+nonnegative integers with the sum $n$ and $a_0\ge1$.
+
+\subsection{Other patterns}\label{sec:other}
+
+If a pattern is a direct sum of shorter patterns, then an affine permutation avoids it if and only if it avoids one of the
+summands, because occurrences of the summands can be moved by translations until they are in the right position, see the
+proof of \cite[Lemma 5]{Crites}. So the interesting patterns are those that avoid $321$ and are not direct sums. The patterns
+$\pi(i,j)$ are exactly those among them that are skew sums, that is, words $uv$ in which every entry of $u$ is larger than every
+entry of $v$, because then $u$ and $v$ have to be increasing. For length $4$ the others are $3142$ and $2413$. For length $5$
+there are ten others. For two of them, $31524$ and $24153$, the method of Madras and Troyka reduces the problem to ordinary
+permutations. The other eight form two classes under the symmetries $w\mapsto w^{-1}$ and rotation of the diagram by $180$
+degrees, $\{23514,25134,31452,41253\}$ and $\{24513,34152,35124,41523\}$. A computer search gives the numbers $1,5,31,221,1731$
+for the first class and $1,5,34,281,2626$ for the second class for $n=1,2,3,4,5$. We do not know a formula for either of them.
+
+\section{Programs}\label{sec:programs}
+
+Two programs accompany this paper as ancillary files. They are written in Python, need no other packages, run for less than a
+minute each, use only exact arithmetic and share no code.
+
+The program \file{verify.py} finds all affine permutations of period $n$ that avoid $\pi(i,j)$ by a search that uses only the
+definition, for $i+j=2,3,4,5,6$ and $n$ up to $5,6,4,4,3$. The search is complete, because if $w$ avoids $\pi(i,j)$ and $k=i+j-1$,
+then the numbers $w(q)-q$ differ by less than $kn$. To see this, suppose that $w(q)-q\ge w(q')-q'+kn$. Let $f$ be the smallest
+integer with $q'+fn>q+(i-1)n$. The numbers $q$ and $q'$ belong to different classes modulo $n$, so $q'+fn<q+in$. Hence
+$w(q')+(f+j-1)n<w(q')-q'+q+(i+j-1)n\le w(q)$, and the points $(q+en,w(q)+en)$ with $0\le e<i$ and the points
+$(q'+(f+e)n,w(q')+(f+e)n)$ with $0\le e<j$ form an occurrence of $\pi(i,j)$. The program computes $\Phi_i(w)$ for all affine
+permutations $w$ that it finds. It checks that every pair of words in Theorem~\ref{thm:main} occurs exactly once and that the
+inverse construction gives $w$ back, and it tests Lemma~\ref{lem:levels}, Proposition~\ref{prop:path}(a) and \eqref{eq:refined} on
+the way.
+
+The program \file{second\_check.py} builds the matchings from the labels in another way, with partitions and Fomin's growth
+diagrams, and the affine permutations from all pairs of words for nine patterns, among them all $11723$ that avoid $3412$ for
+$n=6$. It also checks the tables, formula \eqref{eq:Gessel} for $k\le4$, the examples in the figures and the numbers in
+Section~\ref{sec:remarks}. A comment in it explains why the search in Section~\ref{sec:other} is complete. No computation is used
+in the proofs.
+
+\subsection*{Acknowledgments}
+The proofs, the programs and the text were made with generative AI tools under the author's direction. The author takes
+full responsibility for the contents.
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{BWX}
+J. Backelin, J. West, and G. Xin, Wilf-equivalence for singleton classes, \emph{Adv. in Appl. Math.} \textbf{38} (2007), 133-148.
+\href{https://doi.org/10.1016/j.aam.2004.11.006}{doi}.
+
+\bibitem{BD}
+G. Barkley and C. Defant, The affine Tamari lattice, preprint, 2025.
+\href{https://arxiv.org/abs/2502.07198}{arXiv:2502.07198}.
+
+\bibitem{BB}
+A. Bj\"orner and F. Brenti, Affine permutations of type $A$, \emph{Electron. J. Combin.} \textbf{3} (1996), no. 2, Research Paper
+18. \href{https://doi.org/10.37236/1276}{doi}.
+
+\bibitem{CDDSY}
+W. Y. C. Chen, E. Y. P. Deng, R. R. X. Du, R. P. Stanley, and C. H. Yan, Crossings and nestings of matchings and partitions,
+\emph{Trans. Amer. Math. Soc.} \textbf{359} (2007), 1555-1575.
+\href{https://doi.org/10.1090/S0002-9947-06-04210-3}{doi}.
+
+\bibitem{CPY}
+M. Chmutov, P. Pylyavskyy, and E. Yudovina, Matrix-ball construction of affine Robinson-Schensted correspondence, \emph{Selecta
+Math. (N.S.)} \textbf{24} (2018), 667-750. \href{https://arxiv.org/abs/1511.05861}{arXiv:1511.05861}.
+
+\bibitem{Crites}
+A. Crites, Enumerating pattern avoidance for affine permutations, \emph{Electron. J. Combin.} \textbf{17} (2010), Research Paper
+127. \href{https://arxiv.org/abs/1002.1933}{arXiv:1002.1933}.
+
+\bibitem{Dobner}
+A. Dobner, An RSK correspondence for cylindric tableaux, preprint, 2026.
+\href{https://arxiv.org/abs/2603.09119}{arXiv:2603.09119}.
+
+\bibitem{EKS}
+R. Ehrenborg, S. Kitaev, and E. Steingr\'imsson, Number of cycles in the graph of 312-avoiding permutations, \emph{J. Combin.
+Theory Ser. A} \textbf{129} (2015), 1-18. \href{https://arxiv.org/abs/1310.1520}{arXiv:1310.1520}.
+
+\bibitem{Elizalde}
+S. Elizalde, Cylindric growth diagrams, walks in simplices, and exclusion processes, preprint, 2025.
+\href{https://arxiv.org/abs/2507.01097}{arXiv:2507.01097}.
+
+\bibitem{Fomin}
+S. Fomin, Schensted algorithms for dual graded graphs, \emph{J. Algebraic Combin.} \textbf{4} (1995), 5-45.
+\href{https://doi.org/10.1023/A:1022404807578}{doi}.
+
+\bibitem{Gessel}
+I. M. Gessel, Symmetric functions and P-recursiveness, \emph{J. Combin. Theory Ser. A} \textbf{53} (1990), 257-285.
+\href{https://doi.org/10.1016/0097-3165(90)90060-A}{doi}.
+
+\bibitem{Greene}
+C. Greene, An extension of Schensted's theorem, \emph{Adv. Math.} \textbf{14} (1974), 254-265.
+\href{https://doi.org/10.1016/0001-8708(74)90031-0}{doi}.
+
+\bibitem{HZ}
+D. Huang and S. W. Zhang, Dual affine Robinson-Schensted correspondence, preprint, 2026.
+\href{https://arxiv.org/abs/2605.20383}{arXiv:2605.20383}.
+
+\bibitem{IMS}
+T. Imamura, M. Mucciconi, and T. Sasamoto, Skew RSK dynamics: Greene invariants, affine crystals and applications to
+$q$-Whittaker polynomials, \emph{Forum Math. Pi} \textbf{11} (2023), e27.
+\href{https://arxiv.org/abs/2106.11922}{arXiv:2106.11922}.
+
+\bibitem{Jones}
+B. Jones, Rational generating series for affine permutation pattern avoidance, preprint, 2015.
+\href{https://arxiv.org/abs/1501.03087}{arXiv:1501.03087}.
+
+\bibitem{Kratt}
+C. Krattenthaler, Growth diagrams, and increasing and decreasing chains in fillings of Ferrers shapes, \emph{Adv. in Appl. Math.}
+\textbf{37} (2006), 404-431. \href{https://arxiv.org/abs/math/0510676}{arXiv:math/0510676}.
+
+\bibitem{Li}
+S. J. Li, Enumerating pattern-avoiding translation-invariant total orders, preprint, 2026.
+\href{https://arxiv.org/abs/2609.25656}{arXiv:2609.25656}.
+
+\bibitem{MT1}
+N. Madras and J. M. Troyka, Bounded affine permutations I. Pattern avoidance and enumeration, \emph{Discrete Math. Theor. Comput.
+Sci.} \textbf{22} (2021), no. 2, Paper 1. \href{https://arxiv.org/abs/2003.00267}{arXiv:2003.00267}.
+
+\bibitem{MT2}
+N. Madras and J. M. Troyka, Bounded affine permutations II. Avoidance of decreasing patterns, \emph{Ann. Comb.} \textbf{25} (2021),
+1007-1048. \href{https://arxiv.org/abs/2008.06406}{arXiv:2008.06406}.
+
+\bibitem{OEIS}
+OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences}, \url{https://oeis.org}.
+
+\bibitem{Regev}
+A. Regev, Asymptotic values for degrees associated with strips of Young diagrams, \emph{Adv. Math.} \textbf{41} (1981), 115-136.
+\href{https://doi.org/10.1016/0001-8708(81)90012-8}{doi}.
+
+\bibitem{RS}
+L. B. Richmond and J. Shallit, Counting abelian squares, \emph{Electron. J. Combin.} \textbf{16} (2009), Research Paper 72.
+\href{https://arxiv.org/abs/0807.5028}{arXiv:0807.5028}.
+
+\bibitem{Shi}
+J. Y. Shi, The generalized Robinson-Schensted algorithm on the affine Weyl group of type $\widetilde A_{n-1}$, \emph{J. Algebra}
+\textbf{139} (1991), 364-394. \href{https://doi.org/10.1016/0021-8693(91)90300-W}{doi}.
+
+\bibitem{Viennot}
+G. Viennot, Une forme g\'eom\'etrique de la correspondance de Robinson-Schensted, in: \emph{Combinatoire et repr\'esentation du
+groupe sym\'etrique (Strasbourg, 1976)}, Lecture Notes in Math. 579, Springer, Berlin, 1977, 29-58.
+\href{https://doi.org/10.1007/BFb0090011}{doi}.
+
+\bibitem{ViennotEdge}
+X. G. Viennot, Growth diagrams and edge local rules, in: \emph{GASCom 2018}, CEUR Workshop Proceedings 2113, 2018, 202-211.
+
+\bibitem{WZ}
+B. Woodhouse and M. Zizyte, Enumeration of affine permutations avoiding standard permutations, report, Research Experience for
+Undergraduates, University of Washington, version of 13 August 2010, 10 pages.
+\url{https://sites.math.washington.edu/~reu/papers/2010/milda/} (an earlier version, of 22 July 2010, does not contain the
+general conjecture).
+
+\end{thebibliography}
+
+\end{document}

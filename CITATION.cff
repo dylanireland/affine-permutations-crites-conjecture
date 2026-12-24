@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Affine permutations avoiding 3412 or 4123: proof of conjectures of Crites, Woodhouse and Zizyte"
+type: software
+authors:
+  - family-names: Ireland
+    given-names: Dylan
+version: 1.0.0
+date-released: 2026-12-24
+license: MIT
+abstract: >-
+  Crites conjectured in 2010 how many affine permutations of period n avoid the pattern 3412 and how many avoid
+  4123. Woodhouse and Zizyte conjectured in the same year a formula for all rotations of the identity
+  permutation 12...(k+1) except the identity itself: 1/k times the sum of the squares of the multinomial
+  coefficients with k parts. This repository has a paper that proves both conjectures by a bijection to pairs of
+  words and two programs that check the statements for small periods. Not peer reviewed. The programs are
+  under the MIT License. The paper and the text are under the Creative Commons Attribution 4.0 International
+  License (CC BY 4.0).
+keywords:
+  - affine permutation
+  - pattern avoidance
+  - affine symmetric group
+  - growth diagram
+  - Robinson-Schensted correspondence
