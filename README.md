@@ -72,7 +72,7 @@ back.
 
 This takes about 20 seconds, too. It shares no code with the first program. It goes from the words to the
 affine permutations, by another method and for larger periods, and it checks the tables, the examples and the
-numbers in the remarks of the paper. Both programs run on GitHub after every change.
+numbers in the remarks of the paper.
 
 The programs only cover small cases. That the statement holds for every period and every length rests on the
 proof, which does not use them.
