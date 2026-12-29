@@ -6,6 +6,8 @@ The paper in this repository, [paper.tex](paper.tex), proves two conjectures of 
 periodic lists of the integers. One is by A. Crites [1]. The other one is more general and is by B. Woodhouse
 and M. Zizyte [2].
 
+The paper is on Hexagon: [hexagon:2612.07610](https://hexagonmath.org/2612.07610).
+
 ## The objects
 
 Fix a number n, the period. An affine permutation of period n is a list of all integers, each exactly once,
